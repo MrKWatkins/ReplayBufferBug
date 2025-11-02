@@ -1,0 +1,48 @@
+[project]
+name = "replaybufferbug"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+
+dependencies = [
+    "gymnasium>=1.2.1",
+    "ray[default,tune]>=2.53.0",
+    # Without dm-tree installed we get the error:
+    # File "/mnt/Development/ReplayBufferBug/main.py", line 4, in <module>
+    #  from ray.rllib.algorithms import DQNConfig
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/__init__.py", line 7, in <module>
+    #  from ray.rllib.env.base_env import BaseEnv
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/env/__init__.py", line 1, in <module>
+    #  from ray.rllib.env.base_env import BaseEnv
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/env/base_env.py", line 6, in <module>
+    #  from ray.rllib.utils.annotations import OldAPIStack
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/utils/__init__.py", line 6, in <module>
+    #  import tree
+    "dm-tree>=0.1.8",
+    "torch>=2.7.1",
+    "torchvision>=0.22.1",
+    "torchaudio>=2.7.1",
+    # Without scipy installed we get the error:
+    # File "/mnt/Development/ReplayBufferBug/main.py", line 4, in <module>
+    #  from ray.rllib.algorithms import DQNConfig
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/__init__.py", line 11, in <module>
+    #  from ray.rllib.evaluation.rollout_worker import RolloutWorker
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/evaluation/__init__.py", line 2, in <module>
+    #  from ray.rllib.evaluation.postprocessing import compute_advantages
+    # File "/mnt/Development/ReplayBufferBug/.venv/lib/python3.12/site-packages/ray/rllib/evaluation/postprocessing.py", line 4, in <module>
+    #  import scipy.signal
+    # ModuleNotFoundError: No module named 'scipy'
+    "scipy>=1.16.3",
+    "lz4>=4.4.4",
+]
+
+[[tool.uv.index]]
+name = "pytorch-gpu"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-gpu" }
+torchvision = { index = "pytorch-gpu" }
+torchaudio = { index = "pytorch-gpu" }
